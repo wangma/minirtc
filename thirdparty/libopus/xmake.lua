@@ -21,6 +21,9 @@ package("libopus")
         io.replace("CMakeLists.txt", [[set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>DLL")]], "", {plain = true})
 
         local configs = {
+            -- Avoid CMake's try_compile linking a test executable through ninja,
+            -- which fails in this environment with "loading 'CMakeFiles\rules.ninja'".
+            "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY",
             "-DCMAKE_BUILD_TYPE=" .. (package:is_debug() and "Debug" or "Release"),
             "-DBUILD_SHARED_LIBS=" .. (package:config("shared") and "ON" or "OFF"),
             "-DAVX_SUPPORTED=" .. (package:config("avx") and "ON" or "OFF"),
