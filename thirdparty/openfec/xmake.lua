@@ -18,6 +18,9 @@ package("openfec")
             end
         end
         local configs = {}
+        -- Avoid CMake's try_compile linking a test executable through ninja,
+        -- which fails in this environment with "loading 'CMakeFiles\rules.ninja'".
+        table.insert(configs, "-DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY")
         table.insert(configs, "-DDEBUG=" .. (package:debug() and "ON" or "OFF"))
         table.insert(configs, "-DCMAKE_INSTALL_PREFIX=" .. package:installdir())
         table.insert(configs, "-DCMAKE_BUILD_TYPE=" .. (package:debug() and "Debug" or "Release"))
