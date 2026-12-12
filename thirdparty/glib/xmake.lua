@@ -122,6 +122,10 @@ package("glib")
                          "-Dintrospection=disabled"}
         if package:is_plat("android", "harmony") then
             table.insert(configs, "-Dnls=disabled")
+            -- Android sysroots ship no libelf; without this the configure step
+            -- can pick up the build host's libelf and then fail to compile
+            -- gresource-tool.c against the target toolchain.
+            table.insert(configs, "-Dlibelf=disabled")
         end
         if package:is_plat("iphoneos") then
             table.insert(configs, "-Dnls=disabled")
